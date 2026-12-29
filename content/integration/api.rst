@@ -45,6 +45,28 @@ Use a separate key for each integration, and give each key only the permissions 
 
     An API key is a secret. Store it in your application's secret storage, and keep it out of public repositories, browser-side code, URLs, and logs. Revoke a key if it is exposed or is no longer needed.
 
+API IP Address Restrictions
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+You can restrict which public IP addresses may use your API credentials. IP restrictions are checked on incoming API requests, in addition to the key's permissions and group scope. They do not grant any additional API permissions.
+
+There are two levels of IP restrictions:
+
+* **Account-wide IP whitelist:** On the production website's **IP Login Whitelists** page, select **Apply IP Address Whitelist to API** to apply the account's existing **IP Address Whitelist** to API requests by default. The account list accepts comma-separated, exact IPv4 or IPv6 addresses; it does not support CIDR ranges. If the setting is turned off, the account IP list does not restrict API access. If it is turned on but the IP Address Whitelist is empty, the account policy does not restrict API access.
+* **Credential-specific IP restrictions:** On the `API Credentials page <https://account.helpdeskbuttons.com/api-credentials>`_, enter a comma-separated list of IP addresses or CIDR networks when creating a credential, or expand **IP Restrictions** for an active credential to change its list. Exact IPv4 and IPv6 addresses and valid CIDR networks are supported. For example, ``203.0.113.10``, ``198.51.100.0/24``, and ``2001:db8::/32`` are valid formats; substitute your actual trusted source addresses. CIDR ranges must be valid network addresses, not host addresses with a network suffix.
+
+**A nonempty credential-specific list replaces the account-wide API IP policy for that credential.** It does not combine with the account list. This override applies even if account-wide API IP filtering is disabled. **An empty credential-specific list inherits the account policy.** To restore inheritance, clear the credential's list and save it.
+
+The account-wide setting can be managed by master accounts and subaccounts with the ``api-credentials`` website permission. The same permission governs access to the API Credentials management page. For an existing credential, IP restriction changes are saved separately and may require reloading the credential if another administrator changed it in the meantime. Revoked credentials cannot be edited.
+
+.. important::
+
+    Cylinder checks the **source IP seen by the API server**, which may differ from the computer's public IP if an integration runs on a server, behind a NAT gateway, or through a proxy. Allow the public egress IP of the system making the API request. Before enabling account-wide filtering, confirm your integrations' source addresses so you do not inadvertently block them.
+
+    The account's **Country Code Whitelist**, **ISP Whitelist**, and **Block Anonymous IPs** options remain website-login restrictions; they are **not** used to authorize API requests. Changing API IP restrictions does not change those website-login rules.
+
+A valid API key used from a disallowed source IP receives ``403 Forbidden`` with the error code ``ip_address_forbidden``. An invalid or revoked API key receives ``401 Unauthorized`` instead. An IP restriction failure is not fixed by changing the key's permissions or group scope. The production website's API Credentials management interface uses trusted first-party website-session delegation, so its authenticated management requests are not subject to the account's API-key IP allowlist.
+
 Permissions and Group Access
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -262,7 +284,7 @@ API errors normally include a code and message:
     * - ``401``
       - Supply a valid API key. A revoked, expired, or invalid key cannot authenticate.
     * - ``403``
-      - Check permissions, group scope, account restrictions, or report redaction.
+      - Check permissions, group scope, account restrictions, IP filtering (``ip_address_forbidden``), or report redaction.
     * - ``404``
       - The record was not found or is not visible to the key. An out-of-scope record can intentionally return 404.
     * - ``409``
