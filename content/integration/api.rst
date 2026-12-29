@@ -30,7 +30,7 @@ Add an endpoint path to this address to make a request. For example, the endpoin
 Creating and Managing API Keys
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-You can create, view, and revoke API keys on the production website at `account.helpdeskbuttons.com/api-credentials <https://account.helpdeskbuttons.com/api-credentials>`_. Your website account must have permission to manage API credentials.
+You can create, view, and revoke API keys on the production website at `account.helpdeskbuttons.com/api_credentials <https://account.helpdeskbuttons.com/api_credentials>`_. Your website account must have permission to manage API credentials.
 
 When creating a key:
 
@@ -53,7 +53,7 @@ You can restrict which public IP addresses may use your API credentials. IP rest
 There are two levels of IP restrictions:
 
 * **Account-wide IP whitelist:** On the production website's **IP Login Whitelists** page, select **Apply IP Address Whitelist to API** to apply the account's existing **IP Address Whitelist** to API requests by default. The account list accepts comma-separated, exact IPv4 or IPv6 addresses; it does not support CIDR ranges. If the setting is turned off, the account IP list does not restrict API access. If it is turned on but the IP Address Whitelist is empty, the account policy does not restrict API access.
-* **Credential-specific IP restrictions:** On the `API Credentials page <https://account.helpdeskbuttons.com/api-credentials>`_, enter a comma-separated list of IP addresses or CIDR networks when creating a credential, or expand **IP Restrictions** for an active credential to change its list. Exact IPv4 and IPv6 addresses and valid CIDR networks are supported. For example, ``203.0.113.10``, ``198.51.100.0/24``, and ``2001:db8::/32`` are valid formats; substitute your actual trusted source addresses. CIDR ranges must be valid network addresses, not host addresses with a network suffix.
+* **Credential-specific IP restrictions:** On the `API Credentials page <https://account.helpdeskbuttons.com/api_credentials>`_, enter a comma-separated list of IP addresses or CIDR networks when creating a credential, or expand **IP Restrictions** for an active credential to change its list. Exact IPv4 and IPv6 addresses and valid CIDR networks are supported. For example, ``203.0.113.10``, ``198.51.100.0/24``, and ``2001:db8::/32`` are valid formats; substitute your actual trusted source addresses. CIDR ranges must be valid network addresses, not host addresses with a network suffix.
 
 **A nonempty credential-specific list replaces the account-wide API IP policy for that credential.** It does not combine with the account list. This override applies even if account-wide API IP filtering is disabled. **An empty credential-specific list inherits the account policy.** To restore inheritance, clear the credential's list and save it.
 
